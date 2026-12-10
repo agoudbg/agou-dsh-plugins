@@ -1,4 +1,4 @@
-Enable **Hide context hints** to remove the collapsed context injection rows from your conversations, including workspace instructions, runtime context, skill catalogs, and time context. The plugin applies to existing and new conversations, including context injected later in a conversation.
+Enable **Hide Context Hints** to remove the collapsed context injection rows from your conversations, including workspace instructions, runtime context, skill catalogs, and time context. The plugin applies to existing and new conversations, including context injected later in a conversation.
 
 The model still receives the context, and the original session records stay available. Ordinary messages, tool calls, and error notices keep their usual display. Process-group summaries can still mention injected context.
 
@@ -10,7 +10,7 @@ In DSH's Plugin Manager, add the local `packages/dsh-hide-context-hints` directo
 
 ## Show context hints again
 
-Disable **Hide context hints** in the Plugin Manager to restore the context rows, including rows in earlier conversations.
+Disable **Hide Context Hints** in the Plugin Manager to restore the context rows, including rows in earlier conversations.
 
 ## License
 

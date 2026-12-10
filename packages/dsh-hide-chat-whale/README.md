@@ -1,4 +1,4 @@
-# <img src="icon.svg" alt="Hide background whale icon" width="40" height="36" align="absmiddle" /> Hide background whale
+# <img src="icon.svg" alt="Hide Background Whale icon" width="40" height="36" align="absmiddle" /> Hide Background Whale
 
 <sup>**English** | [中文](README-zh-CN.md)</sup>
 

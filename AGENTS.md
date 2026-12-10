@@ -28,6 +28,7 @@ To try a change, reinstall the package directory into a DSH profile with `dsh pl
 - Before creating a new package, confirm the npm name is available with `npm view <name>` (a lookup failure means the name is free). npm names are globally unique; a taken name fails the publish run with 403 and forces a scoped rename.
 - Each manifest needs a valid semver `version`, a non-empty `engines.dsh`, a non-empty `files` array, and `dsh.bundle.patch` pointing at a real file; every `exports` target must resolve.
 - Add user-facing strings to both `locale/en.json` and `locale/zh.json`.
+- Capitalize the first letter of every word in English plugin display titles, including short words and each part of a hyphenated word. Use the same title in `locale/en.json` (`meta.title`) and the plugin's English README.
 
 ## Testing Guidelines
 
