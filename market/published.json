@@ -139,6 +139,11 @@
       "name": "dsh-menu-search",
       "version": "1.0.1",
       "publishTimestamp": 1796892838
+    },
+    {
+      "name": "@agou/dsh-hide-chat-whale",
+      "version": "1.0.0",
+      "publishTimestamp": 1796898581
     }
   ]
 }

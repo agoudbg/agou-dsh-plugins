@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DETAIL_SOURCES, detailBody } from './build-plugin-details.mjs';
+import { readmeIconSource } from './readme-plugins.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packagesDir = path.join(root, 'packages');
@@ -70,6 +71,12 @@ for (const dirName of dirs) {
   }
   if (typeof pkg.engines?.dsh !== 'string' || pkg.engines.dsh.length === 0) {
     fail(dirName, 'engines.dsh must be a non-empty string');
+  }
+
+  try {
+    readmeIconSource(`packages/${dirName}`);
+  } catch (error) {
+    fail(dirName, error.message);
   }
 
   const patchPath = pkg.dsh?.bundle?.patch;
