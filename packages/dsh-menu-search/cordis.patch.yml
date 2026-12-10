@@ -1,4 +1,4 @@
-// Insert the menu-search Client plugin (search field for native menus).
+# Insert the menu-search Client plugin (search field for native menus).
 - insert:
     - id: menu-search
       name: dsh-menu-search
