@@ -22,6 +22,11 @@
       "sha256": "76c1926d3435eebc3160136101f7fdbf667e9a6b77504f3cfb41a0480f19aa36"
     },
     {
+      "name": "dsh-hide-chat-whale",
+      "source": "packages/dsh-hide-chat-whale/icon.svg",
+      "sha256": "f4d387af267147177ab12ef9bf2f44019373f2acaa31ddfd614499eb9edd7bb1"
+    },
+    {
       "name": "dsh-hide-context-hints",
       "source": "packages/dsh-hide-context-hints/icon.svg",
       "sha256": "fcd6606e983f5dada67aa2889acc5141b75bbe0c515e3caf4c6c68dc0394195c"
@@ -78,35 +83,35 @@
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-plugin-installed-order"
+      "plugin": "dsh-pasted-text-file"
     },
     {
       "x": 230,
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-worktrees"
+      "plugin": "dsh-hide-chat-whale"
     },
     {
       "x": 230,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-grouping-bell"
+      "plugin": "dsh-sidebar-scroll-flow"
     },
     {
       "x": 324,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-sidebar-scroll-flow"
+      "plugin": "dsh-session-workspace-label"
     },
     {
       "x": 324,
       "y": 108,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-context-hints"
+      "plugin": "dsh-scrollbar-edge-hit"
     },
     {
       "x": 418,
@@ -127,14 +132,14 @@
       "y": 155,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-scrollbar-edge-hit"
+      "plugin": "dsh-plugin-installed-order"
     },
     {
       "x": 512,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-model-effort-memory"
+      "plugin": "dsh-session-grouping-bell"
     },
     {
       "x": 512,
@@ -148,70 +153,70 @@
       "y": 202,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-workspace-label"
+      "plugin": "dsh-sidebar-scroll-flow"
     },
     {
       "x": 606,
       "y": -49,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-context-hints"
+      "plugin": "dsh-worktrees"
     },
     {
       "x": 606,
       "y": 45,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-scrollbar-edge-hit"
+      "plugin": "dsh-model-effort-memory"
     },
     {
       "x": 606,
       "y": 139,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-pasted-text-file"
+      "plugin": "dsh-hide-context-hints"
     },
     {
       "x": 700,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-plugin-installed-order"
+      "plugin": "dsh-pasted-text-file"
     },
     {
       "x": 700,
       "y": 108,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-grouping-bell"
+      "plugin": "dsh-hide-chat-whale"
     },
     {
       "x": 700,
       "y": 202,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-sidebar-scroll-flow"
+      "plugin": "dsh-session-workspace-label"
     },
     {
       "x": 794,
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-worktrees"
+      "plugin": "dsh-scrollbar-edge-hit"
     },
     {
       "x": 794,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-workspace-label"
+      "plugin": "dsh-plugin-installed-order"
     },
     {
       "x": 794,
       "y": 155,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-model-effort-memory"
+      "plugin": "dsh-session-grouping-bell"
     },
     {
       "x": 888,
@@ -232,32 +237,33 @@
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-scrollbar-edge-hit"
+      "plugin": "dsh-hide-context-hints"
     },
     {
       "x": 982,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-pasted-text-file"
+      "plugin": "dsh-worktrees"
     },
     {
       "x": 1076,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-grouping-bell"
+      "plugin": "dsh-model-effort-memory"
     }
   ],
   "counts": {
     "dsh-auto-permission-default": 2,
+    "dsh-hide-chat-whale": 2,
     "dsh-hide-context-hints": 2,
     "dsh-menu-search": 2,
     "dsh-model-effort-memory": 2,
     "dsh-pasted-text-file": 2,
     "dsh-plugin-installed-order": 2,
-    "dsh-scrollbar-edge-hit": 3,
-    "dsh-session-grouping-bell": 3,
+    "dsh-scrollbar-edge-hit": 2,
+    "dsh-session-grouping-bell": 2,
     "dsh-session-workspace-label": 2,
     "dsh-sidebar-scroll-flow": 2,
     "dsh-worktrees": 3
