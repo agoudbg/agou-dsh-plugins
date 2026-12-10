@@ -67,7 +67,7 @@
     {
       "name": "@agou/dsh-hide-chat-whale",
       "title": {
-        "en": "Hide background whale",
+        "en": "Hide Background Whale",
         "zh": "隐藏背景鲸鱼"
       },
       "description": {
@@ -108,7 +108,7 @@
     {
       "name": "@agou/dsh-hide-context-hints",
       "title": {
-        "en": "Hide context hints",
+        "en": "Hide Context Hints",
         "zh": "隐藏上下文提示"
       },
       "description": {

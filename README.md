@@ -23,10 +23,10 @@ DSH (DeepSeek Harness) plugins by [agoudbg](https://github.com/agoudbg).
 <img src="packages/dsh-auto-permission-default/icon.svg#svgView(viewBox(6.5,6.5,31.625,28.75))" alt="Auto Permission Default icon" width="22" height="20" align="absmiddle" />**[Auto Permission Default](packages/dsh-auto-permission-default)**<br>
 <sub>Selects the Auto review permission preset for every new interactive session.</sub>
 
-<img src="packages/dsh-hide-chat-whale/icon.svg#svgView(viewBox(4.5,4.5,38.5,35))" alt="Hide background whale icon" width="22" height="20" align="absmiddle" />**[Hide background whale](packages/dsh-hide-chat-whale)**<br>
+<img src="packages/dsh-hide-chat-whale/icon.svg#svgView(viewBox(4.5,4.5,38.5,35))" alt="Hide Background Whale icon" width="22" height="20" align="absmiddle" />**[Hide Background Whale](packages/dsh-hide-chat-whale)**<br>
 <sub>Hides the whale in the new conversation background.</sub>
 
-<img src="packages/dsh-hide-context-hints/icon.svg#svgView(viewBox(6,6,33,30))" alt="Hide context hints icon" width="22" height="20" align="absmiddle" />**[Hide context hints](packages/dsh-hide-context-hints)**<br>
+<img src="packages/dsh-hide-context-hints/icon.svg#svgView(viewBox(6,6,33,30))" alt="Hide Context Hints icon" width="22" height="20" align="absmiddle" />**[Hide Context Hints](packages/dsh-hide-context-hints)**<br>
 <sub>Hides context injection hints in conversations.</sub>
 
 <img src="packages/dsh-menu-search/icon.svg#svgView(viewBox(6.4,6.4,30.25,27.5))" alt="Menu Search icon" width="22" height="20" align="absmiddle" />**[Menu Search](packages/dsh-menu-search)**<br>
