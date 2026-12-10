@@ -65,6 +65,47 @@
       ]
     },
     {
+      "name": "@agou/dsh-hide-chat-whale",
+      "title": {
+        "en": "Hide background whale",
+        "zh": "隐藏背景鲸鱼"
+      },
+      "description": {
+        "en": "Hides the whale in the new conversation background.",
+        "zh": "隐藏新对话页背景中的鲸鱼。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaGlkZS1jaGF0LXdoYWxlLWluayIgeDE9IjciIHkxPSI5IiB4Mj0iMjkiIHkyPSIyOCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNjlCNUVDIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MjY3Q0UiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjaGlkZS1jaGF0LXdoYWxlLWluaykiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEzLjUgMTMuNUMxNi41IDEzLjUgMTkuMiAxNS40IDIwLjUgMTguMUMyMy4yIDE3LjMgMjUuMiAxNC45IDI1LjUgMTJDMjYuNyAxMy41IDI4LjMgMTQuMyAzMCAxNC4xQzI5LjkgMTcuMiAyOC4xIDE5LjggMjUuNiAyMS4yIiAvPgogICAgPHBhdGggZD0iTTkuNCAxNS4zQzcuNSAxNi42IDYuNSAxOC41IDYuNSAyMC43QzYuNSAyMy41IDkuOCAyNS41IDE0LjUgMjUuNUMxNiAyNS41IDE3LjQgMjUuMyAxOC43IDI0LjkiIC8+CiAgICA8cGF0aCBkPSJNOCA4TDI4IDI4IiAvPgogIDwvZz4KPC9zdmc+Cg==",
+      "author": "agoudbg",
+      "homepage": "https://github.com/agoudbg/agou-dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/agoudbg/agou-dsh-plugins",
+        "directory": "packages/dsh-hide-chat-whale"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "web-ui",
+          "conversation"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796898581,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    },
+    {
       "name": "@agou/dsh-hide-context-hints",
       "title": {
         "en": "Hide context hints",

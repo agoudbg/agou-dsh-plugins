@@ -23,6 +23,9 @@
 <img src="packages/dsh-auto-permission-default/icon.svg#svgView(viewBox(6.5,6.5,31.625,28.75))" alt="自动审查默认权限图标" width="22" height="20" align="absmiddle" />**[自动审查默认权限](packages/dsh-auto-permission-default)**<br>
 <sub>让每个新建交互会话默认使用“自动审查”权限预设。</sub>
 
+<img src="packages/dsh-hide-chat-whale/icon.svg#svgView(viewBox(4.5,4.5,38.5,35))" alt="隐藏背景鲸鱼图标" width="22" height="20" align="absmiddle" />**[隐藏背景鲸鱼](packages/dsh-hide-chat-whale)**<br>
+<sub>隐藏新对话页背景中的鲸鱼。</sub>
+
 <img src="packages/dsh-hide-context-hints/icon.svg#svgView(viewBox(6,6,33,30))" alt="隐藏上下文提示图标" width="22" height="20" align="absmiddle" />**[隐藏上下文提示](packages/dsh-hide-context-hints)**<br>
 <sub>隐藏会话中的“上下文注入”提示。</sub>
 
