@@ -26,6 +26,8 @@ importers:
 
   packages/dsh-auto-permission-default: {}
 
+  packages/dsh-hide-chat-whale: {}
+
   packages/dsh-hide-context-hints: {}
 
   packages/dsh-menu-search: {}

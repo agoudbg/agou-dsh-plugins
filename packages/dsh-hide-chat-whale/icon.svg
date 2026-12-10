@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="hide-chat-whale-ink" x1="7" y1="9" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69B5EC" />
+      <stop offset="1" stop-color="#6267CE" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#hide-chat-whale-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.5 13.5C16.5 13.5 19.2 15.4 20.5 18.1C23.2 17.3 25.2 14.9 25.5 12C26.7 13.5 28.3 14.3 30 14.1C29.9 17.2 28.1 19.8 25.6 21.2" />
+    <path d="M9.4 15.3C7.5 16.6 6.5 18.5 6.5 20.7C6.5 23.5 9.8 25.5 14.5 25.5C16 25.5 17.4 25.3 18.7 24.9" />
+    <path d="M8 8L28 28" />
+  </g>
+</svg>
