@@ -37,6 +37,11 @@
       "sha256": "64cd0f2135db45697b05853f971d54ea9e9042e7e4d03522f76cc3b4512f5de4"
     },
     {
+      "name": "dsh-mermaid-renderer",
+      "source": "packages/dsh-mermaid-renderer/icon.svg",
+      "sha256": "04d755034578f41401e86b35473951340eb89865dddd9fdcd56bd642a347e96c"
+    },
+    {
       "name": "dsh-model-effort-memory",
       "source": "packages/dsh-model-effort-memory/icon.svg",
       "sha256": "d9477cf23c5e06850d58372f657f7b04621b88bab99c77afa93c8fc00e45e172"
@@ -83,28 +88,28 @@
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-pasted-text-file"
+      "plugin": "dsh-model-effort-memory"
     },
     {
       "x": 230,
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-chat-whale"
+      "plugin": "dsh-auto-permission-default"
     },
     {
       "x": 230,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-sidebar-scroll-flow"
+      "plugin": "dsh-session-workspace-label"
     },
     {
       "x": 324,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-workspace-label"
+      "plugin": "dsh-menu-search"
     },
     {
       "x": 324,
@@ -118,84 +123,84 @@
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-auto-permission-default"
+      "plugin": "dsh-plugin-installed-order"
     },
     {
       "x": 418,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-menu-search"
+      "plugin": "dsh-session-grouping-bell"
     },
     {
       "x": 418,
       "y": 155,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-plugin-installed-order"
+      "plugin": "dsh-hide-chat-whale"
     },
     {
       "x": 512,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-grouping-bell"
+      "plugin": "dsh-pasted-text-file"
     },
     {
       "x": 512,
       "y": 108,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-worktrees"
+      "plugin": "dsh-sidebar-scroll-flow"
     },
     {
       "x": 512,
       "y": 202,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-sidebar-scroll-flow"
+      "plugin": "dsh-worktrees"
     },
     {
       "x": 606,
       "y": -49,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-worktrees"
+      "plugin": "dsh-session-workspace-label"
     },
     {
       "x": 606,
       "y": 45,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-model-effort-memory"
+      "plugin": "dsh-hide-context-hints"
     },
     {
       "x": 606,
       "y": 139,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-context-hints"
+      "plugin": "dsh-mermaid-renderer"
     },
     {
       "x": 700,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-pasted-text-file"
+      "plugin": "dsh-model-effort-memory"
     },
     {
       "x": 700,
       "y": 108,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-chat-whale"
+      "plugin": "dsh-auto-permission-default"
     },
     {
       "x": 700,
       "y": 202,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-workspace-label"
+      "plugin": "dsh-menu-search"
     },
     {
       "x": 794,
@@ -209,56 +214,57 @@
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-plugin-installed-order"
+      "plugin": "dsh-worktrees"
     },
     {
       "x": 794,
       "y": 155,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-session-grouping-bell"
+      "plugin": "dsh-pasted-text-file"
     },
     {
       "x": 888,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-menu-search"
+      "plugin": "dsh-session-grouping-bell"
     },
     {
       "x": 888,
       "y": 108,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-auto-permission-default"
+      "plugin": "dsh-plugin-installed-order"
     },
     {
       "x": 982,
       "y": -33,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-hide-context-hints"
+      "plugin": "dsh-mermaid-renderer"
     },
     {
       "x": 982,
       "y": 61,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-worktrees"
+      "plugin": "dsh-sidebar-scroll-flow"
     },
     {
       "x": 1076,
       "y": 14,
       "width": 68,
       "height": 68,
-      "plugin": "dsh-model-effort-memory"
+      "plugin": "dsh-hide-context-hints"
     }
   ],
   "counts": {
     "dsh-auto-permission-default": 2,
-    "dsh-hide-chat-whale": 2,
+    "dsh-hide-chat-whale": 1,
     "dsh-hide-context-hints": 2,
     "dsh-menu-search": 2,
+    "dsh-mermaid-renderer": 2,
     "dsh-model-effort-memory": 2,
     "dsh-pasted-text-file": 2,
     "dsh-plugin-installed-order": 2,
@@ -266,6 +272,6 @@
     "dsh-session-grouping-bell": 2,
     "dsh-session-workspace-label": 2,
     "dsh-sidebar-scroll-flow": 2,
-    "dsh-worktrees": 3
+    "dsh-worktrees": 2
   }
 }
