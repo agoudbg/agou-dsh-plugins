@@ -17,7 +17,15 @@ function load() {
   let registration;
   const styles = new Set();
   const requested = [];
-  const primitivesStub = { Button: 'Button', CodeBlock: 'CodeBlock' };
+  const primitivesStub = {
+    Button: 'Button',
+    CodeBlock: 'CodeBlock',
+    IconCheckOutlineRegular: 'IconCheckOutlineRegular',
+    IconCodeOutlineRegular: 'IconCodeOutlineRegular',
+    IconCopyOutlineRegular: 'IconCopyOutlineRegular',
+    IconEyeOutlineRegular: 'IconEyeOutlineRegular',
+    Tooltip: 'Tooltip',
+  };
   const documentStub = {
     createElement: (tag) => ({
       tagName: tag.toUpperCase(),

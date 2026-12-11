@@ -2,7 +2,15 @@ window.__ModuleLoader__.load({
   id: 'dsh-mermaid-renderer',
   factory(require) {
     const React = require('react');
-    const { Button, CodeBlock } = require('@deepseek-ai/dsh-client-ui-primitives');
+    const {
+      Button,
+      CodeBlock,
+      IconCheckOutlineRegular,
+      IconCodeOutlineRegular,
+      IconCopyOutlineRegular,
+      IconEyeOutlineRegular,
+      Tooltip,
+    } = require('@deepseek-ai/dsh-client-ui-primitives');
     const h = React.createElement;
     const NS = 'mermaid-renderer';
     const SLOT = 'conversation.chat.markdown.fence';
@@ -40,41 +48,69 @@ window.__ModuleLoader__.load({
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 12px;
-  background: var(--dsw-alias-markdown-code-block-banner, var(--dsw-alias-bg-layer-1));
+  padding: 10px 18px 8px 22px;
+  background: var(--dsw-alias-markdown-code-block, var(--dsw-alias-bg-layer-1));
+  color: var(--dsw-alias-label-secondary);
   font: 11px/18px var(--dsw-font-family, sans-serif);
 }
 .${PREFIX}-lang {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  flex: none;
   min-width: 0;
-  color: var(--dsw-alias-label-secondary);
-  font-weight: 500;
-}
-.${PREFIX}-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dsw-alias-brand-primary);
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  font-family: var(--ds-font-family-code, monospace);
 }
 .${PREFIX}-actions {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex: none;
 }
-.${PREFIX}-actions button[aria-pressed="true"] {
-  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-bg-layer-2));
+.${PREFIX}-icon-button,
+.${PREFIX}-fit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm, 6px);
+  color: var(--dsw-alias-label-secondary);
+  background: transparent;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.${PREFIX}-block .md-code-block {
+.${PREFIX}-icon-button {
+  width: 24px;
+}
+.${PREFIX}-fit {
+  padding: 0 6px;
+}
+.${PREFIX}-icon-button:hover,
+.${PREFIX}-fit:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.${PREFIX}-icon-button[aria-pressed="true"],
+.${PREFIX}-fit[aria-pressed="true"] {
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));
+}
+.${PREFIX}-icon-button:focus-visible,
+.${PREFIX}-fit:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+.${PREFIX}-block > .md-code-block {
   margin-block: 0;
   border: 0;
   border-radius: 0;
 }
+.${PREFIX}-block > .md-code-block :where(pre) {
+  padding: 6px 22px 20px;
+}
 .${PREFIX}-canvas {
   display: flex;
   justify-content: center;
-  padding: 16px;
+  padding: 6px 22px 20px;
   overflow-x: auto;
   color: var(--dsw-alias-label-primary);
 }
@@ -102,7 +138,7 @@ window.__ModuleLoader__.load({
   text-align: center;
 }
 .${PREFIX}-error {
-  padding: 10px 14px;
+  padding: 10px 22px;
   border-bottom: 0.5px solid var(--dsw-alias-border-l1);
   color: var(--dsw-alias-state-error-primary);
   background: var(--dsw-alias-markdown-code-block, var(--dsw-alias-bg-layer-1));
@@ -366,28 +402,34 @@ window.__ModuleLoader__.load({
         'data-status': status,
         'aria-busy': status === 'loading',
       },
-        h('div', { className: `${PREFIX}-banner` },
-          h('span', { className: `${PREFIX}-lang`, 'data-text-interaction-exclude': '' },
-            h('span', { className: `${PREFIX}-dot`, 'aria-hidden': true }),
-            h('span', null, 'mermaid')),
+        h('div', { className: `${PREFIX}-banner`, 'data-code-block-banner': true },
+          h('span', { className: `${PREFIX}-lang`, 'data-text-interaction-exclude': '' }, 'mermaid'),
           h('div', { className: `${PREFIX}-actions` },
-            status === 'ready' && view === 'diagram' ? h(Button, {
-              variant: 'ghost',
-              size: 'sm',
+            status === 'ready' && view === 'diagram' ? h('button', {
+              type: 'button',
+              className: `${PREFIX}-fit`,
               'aria-pressed': fit,
               onClick: () => setFit((value) => !value),
             }, t('fit')) : null,
-            status === 'ready' ? h(Button, {
-              variant: 'ghost',
-              size: 'sm',
-              'aria-pressed': view === 'code',
-              onClick: () => setView((value) => (value === 'diagram' ? 'code' : 'diagram')),
-            }, t(view === 'diagram' ? 'source' : 'preview')) : null,
-            h(Button, {
-              variant: 'ghost',
-              size: 'sm',
-              onClick: onCopy,
-            }, t(copied ? 'copied' : 'copy')))),
+            status === 'ready' ? h(Tooltip, { label: t(view === 'diagram' ? 'source' : 'preview'), side: 'top', portal: true },
+              h('button', {
+                type: 'button',
+                className: `${PREFIX}-icon-button`,
+                'aria-label': t(view === 'diagram' ? 'source' : 'preview'),
+                'aria-pressed': view === 'code',
+                onClick: () => setView((value) => (value === 'diagram' ? 'code' : 'diagram')),
+              }, view === 'diagram'
+                ? h(IconCodeOutlineRegular, { size: 14 })
+                : h(IconEyeOutlineRegular, { size: 14 }))) : null,
+            h(Tooltip, { label: t(copied ? 'copied' : 'copy'), side: 'top', portal: true },
+              h('button', {
+                type: 'button',
+                className: `${PREFIX}-icon-button`,
+                'aria-label': t(copied ? 'copied' : 'copy'),
+                onClick: onCopy,
+              }, copied
+                ? h(IconCheckOutlineRegular, { size: 14 })
+                : h(IconCopyOutlineRegular, { size: 14 }))))),
         status === 'error' ? h('div', { className: `${PREFIX}-error`, role: 'alert' },
           h('div', { className: `${PREFIX}-error-head` },
             h('strong', null, t(current.kind === 'load' ? 'loadError' : 'error')),
