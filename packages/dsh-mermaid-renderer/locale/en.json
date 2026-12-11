@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mermaid Diagram Renderer",
+    "description": "Renders Mermaid flowcharts, mindmaps, sequence diagrams, and other diagrams in DSH chat replies. Bundles Mermaid locally so diagrams work offline without CDN requests.",
+    "detail": "DETAIL.md"
+  }
+}
