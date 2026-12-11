@@ -2,6 +2,7 @@ window.__ModuleLoader__.load({
   id: 'dsh-mermaid-renderer',
   factory(require) {
     const React = require('react');
+    const { Button, CodeBlock } = require('@deepseek-ai/dsh-client-ui-primitives');
     const h = React.createElement;
     const NS = 'mermaid-renderer';
     const SLOT = 'conversation.chat.markdown.fence';
@@ -62,34 +63,15 @@ window.__ModuleLoader__.load({
 .${PREFIX}-actions {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
 }
-.${PREFIX}-button {
-  padding: 3px 6px;
+.${PREFIX}-actions button[aria-pressed="true"] {
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-bg-layer-2));
+}
+.${PREFIX}-block .md-code-block {
+  margin-block: 0;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--dsw-alias-label-secondary);
-  font: inherit;
-  line-height: 18px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.${PREFIX}-button:hover:not(:disabled) {
-  background: var(--dsw-alias-bg-layer-2);
-  color: var(--dsw-alias-label-primary);
-}
-.${PREFIX}-button[aria-pressed="true"] {
-  color: var(--dsw-alias-label-primary);
-  background: var(--dsw-alias-bg-layer-2);
-}
-.${PREFIX}-button:focus-visible {
-  outline: 2px solid var(--dsw-alias-brand-primary);
-  outline-offset: 2px;
-}
-.${PREFIX}-button:disabled {
-  opacity: 0.45;
-  cursor: default;
+  border-radius: 0;
 }
 .${PREFIX}-canvas {
   display: flex;
@@ -140,16 +122,6 @@ window.__ModuleLoader__.load({
   color: var(--dsw-alias-label-secondary);
   font-family: var(--dsw-font-markdown-code-block, monospace);
   font-size: 11px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.${PREFIX}-source {
-  margin: 0;
-  padding: 16px;
-  overflow-x: auto;
-  background: transparent;
-  color: var(--dsw-alias-label-primary);
-  font: var(--dsw-font-markdown-code-block, 12px/20px monospace);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -401,34 +373,38 @@ window.__ModuleLoader__.load({
             h('span', { className: `${PREFIX}-dot`, 'aria-hidden': true }),
             h('span', null, 'mermaid')),
           h('div', { className: `${PREFIX}-actions` },
-            status === 'ready' && view === 'diagram' ? h('button', {
-              type: 'button',
-              className: `${PREFIX}-button`,
+            status === 'ready' && view === 'diagram' ? h(Button, {
+              variant: 'ghost',
+              size: 'sm',
               'aria-pressed': fit,
               onClick: () => setFit((value) => !value),
             }, t('fit')) : null,
-            status === 'ready' ? h('button', {
-              type: 'button',
-              className: `${PREFIX}-button`,
+            status === 'ready' ? h(Button, {
+              variant: 'ghost',
+              size: 'sm',
               'aria-pressed': view === 'code',
               onClick: () => setView((value) => (value === 'diagram' ? 'code' : 'diagram')),
             }, t(view === 'diagram' ? 'source' : 'preview')) : null,
-            h('button', {
-              type: 'button',
-              className: `${PREFIX}-button`,
+            h(Button, {
+              variant: 'ghost',
+              size: 'sm',
               onClick: onCopy,
             }, t(copied ? 'copied' : 'copy')))),
         status === 'error' ? h('div', { className: `${PREFIX}-error`, role: 'alert' },
           h('div', { className: `${PREFIX}-error-head` },
             h('strong', null, t(current.kind === 'load' ? 'loadError' : 'error')),
-            current.kind === 'load' ? h('button', {
-              type: 'button',
-              className: `${PREFIX}-button`,
+            current.kind === 'load' ? h(Button, {
+              variant: 'ghost',
+              size: 'sm',
               onClick: () => setAttempt((value) => value + 1),
             }, t('retry')) : null),
           h('div', { className: `${PREFIX}-error-text` }, current.error)) : null,
-        view === 'code' || status === 'error' ? h('pre', { className: `${PREFIX}-source` },
-          h('code', null, code)) : status === 'ready' && svg !== undefined ? h('div', {
+        view === 'code' || status === 'error' ? h(CodeBlock, {
+          code,
+          lang: 'mermaid',
+          streaming: false,
+          showHeader: false,
+        }) : status === 'ready' && svg !== undefined ? h('div', {
             className: `${PREFIX}-canvas`,
             'data-fit': fit,
             tabIndex: 0,
