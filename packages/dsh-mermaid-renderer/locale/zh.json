@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mermaid 图表渲染",
+    "description": "在 DSH 对话回复中渲染 Mermaid 流程图、思维导图、时序图等图表。",
+    "detail": "DETAIL-zh-CN.md"
+  }
+}

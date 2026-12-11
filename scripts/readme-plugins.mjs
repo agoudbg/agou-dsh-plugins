@@ -16,6 +16,7 @@ const README_ICON_VIEW_BOXES = {
   "packages/dsh-hide-chat-whale": "4.5,4.5,28,28",
   "packages/dsh-hide-context-hints": "6,6,24,24",
   "packages/dsh-menu-search": "6.4,6.4,22,22",
+  "packages/dsh-mermaid-renderer": "4.5,6,27,25",
   "packages/dsh-model-effort-memory": "7.5,7.5,22,22",
   "packages/dsh-pasted-text-file": "7.5,6.5,24,24",
   "packages/dsh-plugin-installed-order": "6.8,6,25.5,25.5",
