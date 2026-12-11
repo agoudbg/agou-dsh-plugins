@@ -200,6 +200,53 @@
       ]
     },
     {
+      "name": "dsh-mermaid-renderer",
+      "title": {
+        "en": "Mermaid Diagram Renderer",
+        "zh": "Mermaid 图表渲染"
+      },
+      "description": {
+        "en": "Renders Mermaid flowcharts, mindmaps, sequence diagrams, and other diagrams in DSH chat replies.",
+        "zh": "在 DSH 对话回复中渲染 Mermaid 流程图、思维导图、时序图等图表。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibWVybWFpZC1ub2RlLXRvcCIgeDE9IjExIiB5MT0iNi41IiB4Mj0iMjUiIHkyPSIxNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjN0FDMkZGIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1NTc3RjIiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJtZXJtYWlkLW5vZGUtYnJhbmNoIiB4MT0iNiIgeTE9IjIzIiB4Mj0iMzAiIHkyPSIzMC41IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzRjc3RDgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJGOUNDNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0xOCAxNC41VjE4LjJNMTAuNSAyMi44VjIwLjZDMTAuNSAxOS41IDExLjQgMTguNiAxMi41IDE4LjZIMjMuNUMyNC42IDE4LjYgMjUuNSAxOS41IDI1LjUgMjAuNlYyMi44IiBzdHJva2U9IiM2NThFRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIDxyZWN0IHg9IjEwLjUiIHk9IjYuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjgiIHJ4PSIyLjYiIGZpbGw9InVybCgjbWVybWFpZC1ub2RlLXRvcCkiIC8+CiAgPHBhdGggZD0iTTE1IDEwLjVIMjEiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSI1IiB5PSIyMi44IiB3aWR0aD0iMTEuNSIgaGVpZ2h0PSI3LjIiIHJ4PSIyLjQiIGZpbGw9InVybCgjbWVybWFpZC1ub2RlLWJyYW5jaCkiIC8+CiAgPHJlY3QgeD0iMTkuNSIgeT0iMjIuOCIgd2lkdGg9IjExLjUiIGhlaWdodD0iNy4yIiByeD0iMi40IiBmaWxsPSJ1cmwoI21lcm1haWQtbm9kZS1icmFuY2gpIiBmaWxsLW9wYWNpdHk9IjAuODIiIC8+CiAgPHBhdGggZD0iTTguNSAyNi40SDEzTTIzIDI2LjRIMjcuNSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgo8L3N2Zz4K",
+      "author": "agoudbg",
+      "homepage": "https://github.com/agoudbg/agou-dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/agoudbg/agou-dsh-plugins",
+        "directory": "packages/dsh-mermaid-renderer"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "web-ui",
+          "mermaid",
+          "diagram",
+          "flowchart",
+          "mindmap"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796975104,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/agoudbg/agou-dsh-plugins",
+            "commit": "a1bd26f740bad5f8954502eb9233530cb45e4145",
+            "path": "packages/dsh-mermaid-renderer"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-model-effort-memory",
       "title": {
         "en": "Remember Model Effort",

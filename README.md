@@ -32,6 +32,9 @@ DSH (DeepSeek Harness) plugins by [agoudbg](https://github.com/agoudbg).
 <img src="packages/dsh-menu-search/icon.svg#svgView(viewBox(6.4,6.4,30.25,27.5))" alt="Menu Search icon" width="22" height="20" align="absmiddle" />**[Menu Search](packages/dsh-menu-search)**<br>
 <sub>Adds a search field to the workspace, work mode, and branch menus.</sub>
 
+<img src="packages/dsh-mermaid-renderer/icon.svg#svgView(viewBox(4.5,6,36.375,31.25))" alt="Mermaid Diagram Renderer icon" width="22" height="20" align="absmiddle" />**[Mermaid Diagram Renderer](packages/dsh-mermaid-renderer)**<br>
+<sub>Renders Mermaid flowcharts, mindmaps, sequence diagrams, and other diagrams in DSH chat replies.</sub>
+
 <img src="packages/dsh-model-effort-memory/icon.svg#svgView(viewBox(7.5,7.5,30.25,27.5))" alt="Remember Model Effort icon" width="22" height="20" align="absmiddle" />**[Remember Model Effort](packages/dsh-model-effort-memory)**<br>
 <sub>Keeps each model's last selected reasoning effort when switching models.</sub>
 
