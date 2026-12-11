@@ -33,7 +33,6 @@ window.__ModuleLoader__.load({
   overflow: hidden;
   color: var(--dsw-alias-label-primary);
   background: var(--dsw-alias-markdown-code-block, var(--dsw-alias-bg-layer-1));
-  border: 0.5px solid var(--dsw-alias-border-l1);
   border-radius: var(--dsw-radius-lg, 16px);
 }
 .${PREFIX}-banner {
@@ -43,7 +42,6 @@ window.__ModuleLoader__.load({
   gap: 12px;
   padding: 6px 12px;
   background: var(--dsw-alias-markdown-code-block-banner, var(--dsw-alias-bg-layer-1));
-  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
   font: 11px/18px var(--dsw-font-family, sans-serif);
 }
 .${PREFIX}-lang {
