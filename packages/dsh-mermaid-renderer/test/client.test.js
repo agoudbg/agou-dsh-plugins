@@ -16,6 +16,8 @@ const ReactStub = {
 function load() {
   let registration;
   const styles = new Set();
+  const requested = [];
+  const primitivesStub = { Button: 'Button', CodeBlock: 'CodeBlock' };
   const documentStub = {
     createElement: (tag) => ({
       tagName: tag.toUpperCase(),
@@ -31,10 +33,12 @@ function load() {
   });
   assert.equal(registration.id, 'dsh-mermaid-renderer');
   const plugin = registration.factory((id) => {
-    assert.equal(id, 'react');
-    return ReactStub;
+    requested.push(id);
+    if (id === 'react') return ReactStub;
+    if (id === '@deepseek-ai/dsh-client-ui-primitives') return primitivesStub;
+    assert.fail(`unexpected module: ${id}`);
   });
-  return { plugin, styles };
+  return { plugin, styles, requested };
 }
 
 test('recognizes mermaid fences and diagram-family aliases case-insensitively', () => {
@@ -49,7 +53,8 @@ test('recognizes mermaid fences and diagram-family aliases case-insensitively', 
 });
 
 test('passes non-Mermaid and streaming fences through as plain code blocks', () => {
-  const { plugin, styles } = load();
+  const { plugin, styles, requested } = load();
+  assert.deepEqual(requested, ['react', '@deepseek-ai/dsh-client-ui-primitives']);
   const entries = [];
   const dictionaries = {};
   const cleanups = [];
