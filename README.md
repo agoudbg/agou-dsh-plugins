@@ -74,7 +74,7 @@ For example: `dsh plugin --profile web add dsh-auto-permission-default`.
 From a local clone of this repository, you can also install a package directory through the DSH Plugin Manager by its absolute path, for example:
 
 ```
-R:\path\to\agou-dsh-plugins\packages\dsh-auto-permission-default
+/path/to/agou-dsh-plugins/packages/dsh-auto-permission-default
 ```
 
 This repository also serves a plugin market index at [`market/index.json`](market/index.json). Add

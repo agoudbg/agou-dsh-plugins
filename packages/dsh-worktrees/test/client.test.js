@@ -9,9 +9,9 @@ const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const packageName = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).name;
 const session = Object.freeze({ sessionId: 'session-1' });
 const success = Object.freeze({ kind: 'success' });
-const ready = { ready: true, actualDirectory: 'R:/worktrees/session-1', worktreeId: 'tree-1' };
+const ready = { ready: true, actualDirectory: '/worktrees/session-1', worktreeId: 'tree-1' };
 const missing = {
-  requiresRestore: true, worktreeId: 'tree-1', path: 'R:/worktrees/session-1',
+  requiresRestore: true, worktreeId: 'tree-1', path: '/worktrees/session-1',
   snapshotRef: 'refs/dsh-worktrees/snapshots/tree-1',
 };
 const primitives = Object.fromEntries([
@@ -38,14 +38,14 @@ async function eventually(check, message) {
 function listValue(overrides = {}) {
   return {
     records: [], bindings: [], preferences: [],
-    config: { directory: 'R:/worktrees', maxRetained: 15 },
+    config: { directory: '/worktrees', maxRetained: 15 },
     revision: 1, directoryPickerKind: null, ...overrides,
   };
 }
 
 function workspaceValue(overrides = {}) {
   return {
-    workspaceId: 'workspace-1', isGit: true, repositoryRoot: 'R:/source',
+    workspaceId: 'workspace-1', isGit: true, repositoryRoot: '/source',
     currentBranch: 'main', head: 'a'.repeat(40), defaultBase: 'refs/heads/main',
     branches: [
       { name: 'main', ref: 'refs/heads/main', remote: null },
@@ -60,7 +60,7 @@ function managedList(status = 'ready') {
   return listValue({
     records: [{
       id: 'tree-1', sessionIds: [session.sessionId], status, path: missing.path,
-      repositoryRoot: 'R:/source', baseRef: 'refs/heads/main', snapshotRef: missing.snapshotRef,
+      repositoryRoot: '/source', baseRef: 'refs/heads/main', snapshotRef: missing.snapshotRef,
     }],
     bindings: [{ sessionId: session.sessionId, worktreeId: 'tree-1', mode: 'new', baseRef: 'refs/heads/main' }],
   });
@@ -355,7 +355,7 @@ test('prepares before native send and preserves the receiver and every argument'
 });
 
 test('preparation failure returns no text and exposes the raw error in the global native Modal', async (t) => {
-  const message = 'fatal: worktree creation failed\nPermission denied: R:/worktrees';
+  const message = 'fatal: worktree creation failed\nPermission denied: /worktrees';
   const fixture = harness(t, {
     endpoints: { prepare: () => ({ ok: false, error: { code: 'GIT_FAILED', message, details: { exitCode: 128 } } }) },
   });
@@ -702,7 +702,7 @@ test('overlapping sends use separate operation IDs and settle only their own com
 });
 
 test('existing worktrees decorate the sidebar without creating bindings or managed inventory entries', async (t) => {
-  const observed = { id: 'external:checkout', path: 'R:/external/checkout', currentBranch: 'feature/existing', baseRef: null, status: 'ready', external: true, sessionIds: [session.sessionId] };
+  const observed = { id: 'external:checkout', path: '/external/checkout', currentBranch: 'feature/existing', baseRef: null, status: 'ready', external: true, sessionIds: [session.sessionId] };
   const fixture = harness(t, { list: listValue({ observed: [observed] }) });
   await fixture.controller.refresh(true);
   const state = fixture.controller.data.getSnapshot();
@@ -715,7 +715,7 @@ test('existing worktrees decorate the sidebar without creating bindings or manag
   assert.equal(nodesOf(marker, primitives.IconBranchOutlineRegular).length, 1);
   const hover = fixture.renderSlot('sidebar.session.row.hover');
   assert.deepEqual(plain(hover.props.children.map(textOf)), [
-    'Worktree path: R:/external/checkout',
+    'Worktree path: /external/checkout',
     'Worktree branch: feature/existing',
   ]);
 });

@@ -74,7 +74,7 @@ dsh plugin --profile <profile> add <package>
 从本地克隆的仓库安装时，也可以通过 DSH Plugin Manager 添加包目录的绝对路径。例如：
 
 ```
-R:\path\to\agou-dsh-plugins\packages\dsh-auto-permission-default
+/path/to/agou-dsh-plugins/packages/dsh-auto-permission-default
 ```
 
 本仓库还提供插件市场索引 [`market/index.json`](market/index.json)。在 DSH 插件市场设置中，将下面的地址添加为索引源，即可从市场页面浏览和安装这些插件：

@@ -4,8 +4,8 @@ Run the suite from this package directory with `node --test`, or use `pnpm --fil
 
 The native transport and Open in App tests need an installed DSH runtime. Set `DSH_TEST_RUNTIME` to the `@deepseek-ai` scope directory containing the runtime's `cordis`, `dsh-client-connection` and `dsh-client-ui-open-in-app` packages:
 
-```powershell
-$env:DSH_TEST_RUNTIME = 'C:\path\to\DSH\node_modules\@deepseek-ai'
+```sh
+export DSH_TEST_RUNTIME=/path/to/DSH/node_modules/@deepseek-ai
 node --test
 ```
 

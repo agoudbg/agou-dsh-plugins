@@ -14,7 +14,7 @@ const nativeSource = runtimeDirectory
   ? readFileSync(path.join(runtimeDirectory, 'dsh-client-ui-open-in-app', 'lib', 'client.js'), 'utf8') : undefined;
 const worktreeSource = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const HEADER = 'conversation.session.header.utilities';
-const SOURCE = 'R:/source';
+const SOURCE = '/source';
 const FIRST = 'session-1';
 const SECOND = 'session-2';
 const primitives = Object.fromEntries([
@@ -156,7 +156,7 @@ async function harness(t, options = {}) {
   const projectionReads = [];
   const selectors = [];
   const owners = [];
-  const projections = new Map([[FIRST, 'R:/worktrees/one'], [SECOND, 'R:/worktrees/two']]);
+  const projections = new Map([[FIRST, '/worktrees/one'], [SECOND, '/worktrees/two']]);
   const sessions = Object.freeze({
     revision: 7,
     byId: Object.freeze(Object.fromEntries([FIRST, SECOND].map(sessionId => [sessionId, Object.freeze({
@@ -301,9 +301,9 @@ test('native header default and menu launches follow each session projection and
   await clickAndFlush(() => h.menu(h.render(SECOND)).props.onSelect('app:terminal'));
   await clickAndFlush(h.primary(h.render(FIRST)).props.onClick);
   assert.deepEqual(h.launches().map(request => request.payload), [
-    { app: 'vscode', path: 'R:/worktrees/one' },
-    { app: 'terminal', path: 'R:/worktrees/two' },
-    { app: 'terminal', path: 'R:/worktrees/one' },
+    { app: 'vscode', path: '/worktrees/one' },
+    { app: 'terminal', path: '/worktrees/two' },
+    { app: 'terminal', path: '/worktrees/one' },
   ]);
   for (const request of h.launches()) {
     assert.equal(request.method, 'POST');
@@ -317,7 +317,7 @@ test('native header default and menu launches follow each session projection and
 
 test('current nested and Local directories replace the prior header target on rerender', runtimeOptions, async t => {
   const h = await harness(t);
-  for (const directory of ['R:/worktrees/one', 'R:/worktrees/one/src/nested', SOURCE, 'R:/source/docs']) {
+  for (const directory of ['/worktrees/one', '/worktrees/one/src/nested', SOURCE, '/source/docs']) {
     h.projections.set(FIRST, directory);
     await clickAndFlush(h.primary(h.render()).props.onClick);
     assert.equal(h.launches().at(-1).payload.path, directory);
@@ -333,9 +333,9 @@ for (const [name, projection] of [['undefined', undefined], ['null', null], ['em
     assert.equal(h.render(), null);
     assert.equal(h.launches().length, 0);
     assert.equal(h.sessions.byId[FIRST].cwd, SOURCE);
-    h.projections.set(FIRST, 'R:/worktrees/recovered');
+    h.projections.set(FIRST, '/worktrees/recovered');
     await clickAndFlush(h.primary(h.render()).props.onClick);
-    assert.equal(h.launches()[0].payload.path, 'R:/worktrees/recovered');
+    assert.equal(h.launches()[0].payload.path, '/worktrees/recovered');
   });
 }
 
@@ -345,7 +345,7 @@ test('the selector-local view preserves other sessions, row fields, and selector
   const h = await harness(t, { probe: props => selected.push(props.useSessions(state => state, equals)) });
   h.render(FIRST);
   assert.notEqual(selected[0], h.sessions);
-  assert.equal(selected[0].byId[FIRST].cwd, 'R:/worktrees/one');
+  assert.equal(selected[0].byId[FIRST].cwd, '/worktrees/one');
   assert.equal(selected[0].byId[FIRST].title, h.sessions.byId[FIRST].title);
   assert.equal(selected[0].byId[FIRST].retainedBy, h.sessions.byId[FIRST].retainedBy);
   assert.equal(selected[0].byId[SECOND], h.sessions.byId[SECOND]);
@@ -368,8 +368,8 @@ test('native launch errors keep the native toast and app choice, then permit a r
   reject = false;
   await clickAndFlush(h.primary(failed).props.onClick);
   assert.deepEqual(h.launches().map(request => request.payload), [
-    { app: 'terminal', path: 'R:/worktrees/one' },
-    { app: 'vscode', path: 'R:/worktrees/one' },
+    { app: 'terminal', path: '/worktrees/one' },
+    { app: 'vscode', path: '/worktrees/one' },
   ]);
 });
 
@@ -394,7 +394,7 @@ test('the adapter waits for the native cell and follows native unload and hot re
   await setImmediate();
   const adapted = h.adapter();
   await clickAndFlush(h.primary(h.render()).props.onClick);
-  assert.equal(h.launches().at(-1).payload.path, 'R:/worktrees/one');
+  assert.equal(h.launches().at(-1).payload.path, '/worktrees/one');
   first.dispose();
   assert.equal(h.slots.entries(HEADER).length, 0);
   const next = h.mountNative();
@@ -402,7 +402,7 @@ test('the adapter waits for the native cell and follows native unload and hot re
   assert.notEqual(h.adapter().component, adapted.component);
   assert.equal(h.adapter().inject, next.entry.inject);
   await clickAndFlush(h.primary(h.render()).props.onClick);
-  assert.equal(h.launches().at(-1).payload.path, 'R:/worktrees/one');
+  assert.equal(h.launches().at(-1).payload.path, '/worktrees/one');
 });
 
 test('plugin disposal restores the original native registration and remount installs one adapter', runtimeOptions, async t => {
@@ -416,7 +416,7 @@ test('plugin disposal restores the original native registration and remount inst
   const remounted = h.mountWorktrees();
   assert.equal(h.slots.entries(HEADER).length, 2);
   await clickAndFlush(h.primary(h.render()).props.onClick);
-  assert.equal(h.launches().at(-1).payload.path, 'R:/worktrees/one');
+  assert.equal(h.launches().at(-1).payload.path, '/worktrees/one');
   remounted.dispose();
   assert.deepEqual(h.slots.entries(HEADER), [native]);
 });
@@ -437,7 +437,7 @@ for (const priority of [-1, 0, 2]) {
     removeCompetitor();
     assert.equal(h.adapter().inject, Native.inject);
     await clickAndFlush(h.primary(h.render()).props.onClick);
-    assert.equal(h.launches().at(-1).payload.path, 'R:/worktrees/one');
+    assert.equal(h.launches().at(-1).payload.path, '/worktrees/one');
   });
 }
 
