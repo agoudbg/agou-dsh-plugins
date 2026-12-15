@@ -144,6 +144,11 @@
       "name": "@agou/dsh-hide-chat-whale",
       "version": "1.0.0",
       "publishTimestamp": 1796898581
+    },
+    {
+      "name": "dsh-session-workspace-label",
+      "version": "1.0.4",
+      "publishTimestamp": 1797315744
     }
   ]
 }
