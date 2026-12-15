@@ -21,6 +21,14 @@ window.__ModuleLoader__.load({
     // unconditional rule (specificity 0,4,0), so the resting display rule for
     // the label must carry a higher specificity to win the cascade.
     const RESTING = `${ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"]`;
+    // DSH 0.2.3-alpha.2 adds inline display:contents roots around Factory and
+    // list-slot output. Those inline styles defeat the legacy root rules, so
+    // hide the actual occupants instead. Keep every override behind the new
+    // roots: older releases continue to use only the original rules above.
+    const MODERN_ITEM = `[data-slot="${SLOT}"] > [data-slot-item]`;
+    const MODERN_ROW = `${ROW}:has(${MODERN_ITEM} > .${LABEL})`;
+    const MODERN_RESTING = `${MODERN_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"]`;
+    const MODERN_FOCUSED = `html[data-input-modality="keyboard"] ${MODERN_ROW}:focus-within > [class*="_rowActions"]`;
     const CSS = `
 .${LABEL} { display: none; }
 ${ROW} {
@@ -60,6 +68,22 @@ ${RESTING} > [class*="_rowQuickActions"] [data-slot="${SLOT}"] > .${LABEL} {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@media (hover: hover) {
+  ${MODERN_RESTING} > [data-slot-factory] > *,
+  ${MODERN_RESTING} > [class*="_rowQuickActions"] [data-slot="${SLOT}"] > [data-slot-item] > :not(.${LABEL}) {
+    display: none;
+  }
+  ${MODERN_FOCUSED} > [data-slot-factory] > *,
+  ${MODERN_FOCUSED} > [class*="_rowQuickActions"] [data-slot="${SLOT}"] > [data-slot-item] > :not(.${LABEL}) {
+    display: inline-flex;
+  }
+}
+${MODERN_RESTING} > [class*="_rowQuickActions"] [data-slot="${SLOT}"] > [data-slot-item] > .${LABEL} {
+  display: flex;
+}
+${MODERN_ROW} .${LABEL} {
+  inset-inline-start: calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset) + 16px + var(--dsh-sidebar-label-gap) + var(--dsh-workspace-indent, 0px));
 }
 `;
 
