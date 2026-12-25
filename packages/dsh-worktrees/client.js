@@ -8,8 +8,17 @@ window.__ModuleLoader__.load({
     const PREFIX = 'dsh-worktrees';
     const ACTION_SLOT = 'sidebar.workspaces.session.row.action';
     const MARKER = `${PREFIX}-marker`;
-    const ROW = `[data-row-key^="session:"]:has(.${MARKER})`;
+    // DSH 0.2.3 wraps every list-slot occupant in a display:contents
+    // [data-slot-item] root and the quick actions in span.rowQuickActions, so
+    // the row rules address the occupants inside those roots.
+    const ITEM = `[data-slot="${ACTION_SLOT}"] > [data-slot-item]`;
+    const ROW = `[data-row-key^="session:"]:has(${ITEM} > .${MARKER})`;
     const FLAT_ROW = `[class*="_flatList"] ${ROW}`;
+    // The quick-actions wrapper sits between rowActions and the slot outlet.
+    const STRIP = `> [class*="_rowQuickActions"] [data-slot="${ACTION_SLOT}"]`;
+    const RESTING = `${ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"]`;
+    const FLAT_RESTING = `${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] ${STRIP}`;
+    const FOCUSED = `html[data-input-modality="keyboard"] ${ROW}:focus-within > [class*="_rowActions"]`;
     const TRANSITIONAL = new Set(['creating', 'snapshotting', 'removing', 'restoring']);
     const CLEANED = new Set(['removed', 'missing']);
     const EMPTY_ARRAY = Object.freeze([]);
@@ -62,23 +71,25 @@ window.__ModuleLoader__.load({
 .${PREFIX}-rowIcon { flex: none; }
 .${PREFIX}-rowInfo { display: none; }
 ${ROW} > [class*="_rowActions"] { display: inline-flex; }
-/* DSH 0.2.2-rc.1 wraps the quick actions in span.rowQuickActions between
-   rowActions and the row.action slot anchor, so the resting rules must
-   reach through that wrapper while still matching the pre-rc.1 layout. */
-${ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > :not([class*="_rowQuickActions"]):not([data-slot="${ACTION_SLOT}"]),
-${ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [data-slot="${ACTION_SLOT}"] > :not(.${MARKER}):not(.dsh-session-workspace-label),
-${ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [class*="_rowQuickActions"] [data-slot="${ACTION_SLOT}"] > :not(.${MARKER}):not(.dsh-session-workspace-label) { display: none; }
+/* At rest the strip keeps only the marker and a workspace label; DSH's own
+   hover rule for the quick actions is weaker than these. Keyboard focus
+   restores the native buttons for users who cannot hover. */
+${RESTING} > [data-slot-factory] > *,
+${RESTING} ${STRIP} > [data-slot-item] > :not(.${MARKER}):not(.dsh-session-workspace-label) { display: none; }
+${FOCUSED} > [data-slot-factory] > *,
+${FOCUSED} ${STRIP} > [data-slot-item] > :not(.${MARKER}):not(.dsh-session-workspace-label) { display: inline-flex; }
+${RESTING} ${STRIP} > [data-slot-item] > .${MARKER}.${MARKER} { display: inline-flex; }
 ${FLAT_ROW} { position: relative; box-sizing: border-box; height: 48px; padding-top: 4px; padding-bottom: 24px; }
 ${FLAT_ROW} .${MARKER} { position: absolute; inset-inline: 28px 8px; bottom: 4px; width: auto; height: 17px; justify-content: flex-start; gap: 4px; min-width: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 17px; font-weight: 400; }
 ${FLAT_ROW} .${PREFIX}-rowInfo { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 ${FLAT_ROW}:has(.dsh-session-workspace-label) { height: 65px; padding-bottom: 41px; }
-/* The workspace-label plugin's resting display rules carry specificity up to
-   (0,9,0), so the coexistence overrides must exceed that to win the cascade. */
-${FLAT_ROW} .dsh-session-workspace-label.dsh-session-workspace-label:has(+ .${MARKER}) { bottom: 21px; }
-${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [class*="_rowQuickActions"] [data-slot="${ACTION_SLOT}"] > .dsh-session-workspace-label:has(+ .${MARKER}) { bottom: 21px; }
-/* The workspace-label plugin hides other action children at rest. Override only our marker. */
-${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [data-slot="${ACTION_SLOT}"] > .${MARKER}.${MARKER},
-${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [class*="_rowQuickActions"] [data-slot="${ACTION_SLOT}"] > .${MARKER}.${MARKER} { display: inline-flex; }
+/* A workspace label shares the second line and moves above the marker. The
+   workspace-label plugin positions its label with specificity (0,9,0). */
+${FLAT_ROW}:has(.dsh-session-workspace-label) .dsh-session-workspace-label,
+${FLAT_RESTING} > [data-slot-item] > .dsh-session-workspace-label { bottom: 21px; }
+/* The workspace-label plugin hides non-label occupants at rest with (0,13,0),
+   so the marker wins through its own item root. */
+${FLAT_RESTING} > [data-slot-item]:has(> .${MARKER}) > .${MARKER}.${MARKER} { display: inline-flex; }
 @media (max-width: 600px) {
   .${PREFIX}-setting { align-items: stretch; flex-direction: column; gap: 12px; }
   .${PREFIX}-field { width: 100%; }
