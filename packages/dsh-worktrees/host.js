@@ -379,10 +379,12 @@ export class WorktreeHost {
   async start() {
     // Recover only sends prepared since the last recorded admission; reading never resumes an Agent.
     for (const binding of Object.values(this.manager.list().bindings)) {
+      if (this.controller.signal.aborted) return;
       if (binding.acceptedAt != null && binding.preparedAt <= binding.acceptedAt) continue;
       try {
-        const inspected = await this.ctx.sessionController.inspect(binding.sessionId, this.controller.signal);
-        for (const event of inspected.events) {
+        // readSession replays the complete cold log of a live or persisted Session without resuming it.
+        const { events } = await this.ctx.sessionQuery.readSession(binding.sessionId);
+        for (const event of events) {
           for (const accepted of acceptedMessages(event).filter(item => item.acceptedAt >= binding.preparedAt)) await this.manager.remember({ sessionId: binding.sessionId, ...accepted });
         }
       } catch (error) { this.report(error); }

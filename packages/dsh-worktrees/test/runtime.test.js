@@ -14,6 +14,7 @@ const runtime = runtimeDirectory ? await loadRuntime(runtimeDirectory) : undefin
 const endpoints = ['workspace', 'checkout', 'prepare', 'settle', 'list', 'restore', 'remove', 'configure'];
 const authority = '127.0.0.1:32100';
 const origin = `http://${authority}`;
+const browserToken = 'Bearer browser-token';
 
 async function loadRuntime(directory) {
   const [core, connection] = await Promise.all([
@@ -23,6 +24,7 @@ async function loadRuntime(directory) {
   return {
     Context: core.Context,
     HostConnectionService: connection.HostConnectionService,
+    ConnectionAuthentication: connection.ConnectionAuthentication,
     clientRequestSchema: connection.clientRequestSchema,
     serverResponseSchema: connection.serverResponseSchema,
   };
@@ -37,7 +39,7 @@ function requestFor(endpoint, options = {}) {
   const request = new Request(`${origin}/api/${method}`, {
     method: options.method ?? 'POST',
     headers: {
-      host: authority, origin, authorization: 'Bearer browser-token',
+      host: authority, origin, authorization: browserToken,
       'content-type': 'application/json', ...options.headers,
     },
     ...(options.method === 'GET' ? {} : { body: options.body ?? JSON.stringify(message) }),
@@ -52,22 +54,10 @@ async function fixture(t, options = {}) {
   const calls = [];
   const authenticationCalls = [];
   const httpRegistrations = [];
-  const apiCredentials = new Map();
-  let publishedPeerId;
-  // Authentication and HTTP are external boundaries. Admission, trust fencing,
-  // Peer construction, route dispatch, tracing, and fiber teardown remain native.
-  const browserAuth = {
-    isAuthenticated(request, secure) {
-      authenticationCalls.push({ request, secure });
-      return request.headers.get('authorization') === 'Bearer browser-token';
-    },
-    authenticateApi(request) {
-      return apiCredentials.get(request.headers.get('authorization'));
-    },
-    authorizeConnect(_request, _response, _secure, publishPeer) {
-      publishedPeerId = publishPeer('answer');
-    },
-  };
+  // Presented credentials map to the Peers that own them. Credential
+  // verification is the external boundary; trust fencing, Peer lifetime,
+  // route dispatch, tracing, and fiber teardown remain native.
+  const credentials = new Map();
   if (options.withWebServer) {
     root.provide('webServer', {
       protocol: 'http:', host: '127.0.0.1',
@@ -80,7 +70,19 @@ async function fixture(t, options = {}) {
   let connection;
   const connectionFiber = await root.plugin({
     name: 'runtime-connection-fixture',
-    apply(ctx) { connection = new runtime.HostConnectionService(ctx, [], browserAuth); },
+    apply(ctx) {
+      new runtime.ConnectionAuthentication(ctx);
+      ctx.inject(['connection.authentication'], (scope) => {
+        connection = new runtime.HostConnectionService(scope, []);
+        connection.authentication.register({
+          authenticate(request) {
+            authenticationCalls.push({ request });
+            const presented = request.headers.get('authorization');
+           return presented === browserToken ? connection.browserPeer : credentials.get(presented);
+         },
+       });
+      });
+    },
   });
   assert.ok(connection instanceof runtime.HostConnectionService);
   const shared = connection.createSharedFetchHandler('/api');
@@ -92,7 +94,8 @@ async function fixture(t, options = {}) {
     },
   };
   const transportPlugin = {
-    name: 'runtime-worktree-transport-fixture', inject: ['connection'],
+    // admission reads the authentication sub-service through the calling context
+    name: 'runtime-worktree-transport-fixture', inject: ['connection', 'connection.authentication'],
     apply(ctx) { registerTransport(ctx, host); },
   };
   const mount = () => root.plugin(transportPlugin);
@@ -103,15 +106,17 @@ async function fixture(t, options = {}) {
     authenticationCalls, httpRegistrations,
     dispatch: (request, peer = connection.browserPeer) => shared.fetch(request, peer),
     async apiPeer() {
-      const request = new Request(`${origin}/connect`, { headers: { host: authority } });
-      connection.authorizeConnect(request, {});
-      assert.equal(typeof publishedPeerId, 'string');
-      const token = `Bearer api-${publishedPeerId}`;
-      apiCredentials.set(token, publishedPeerId);
-      const probe = requestFor('list', { headers: { authorization: token } }).request;
-      const admission = connection.admit(probe);
+      let peer;
+      const scope = await root.plugin({
+        name: 'runtime-api-peer-scope', inject: ['connection'],
+        apply(ctx) { peer = ctx.connection.createPeer({ principal: { kind: 'owner' } }); },
+      });
+      const token = `Bearer api-${peer.id}`;
+      credentials.set(token, peer);
+      const admission = connection.admit(requestFor('list', { headers: { authorization: token } }).request);
       assert.ok(!('rejection' in admission));
-      return { token, peer: admission.peer };
+      assert.equal(admission.peer, peer);
+      return { token, peer, scope };
     },
   };
 }
@@ -124,6 +129,7 @@ test('exact worktree routes mount without a webServer service and use native RPC
     assert.equal(f.shared.requestBodyMode({ method: request.method, url: new URL(request.url) }), 'buffered');
     const admission = f.connection.admit(request);
     assert.ok(!('rejection' in admission));
+    assert.equal(admission.peer, f.connection.browserPeer);
     const response = await f.dispatch(request);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('content-type'), 'application/json');
@@ -140,6 +146,8 @@ test('exact worktree routes mount without a webServer service and use native RPC
     assert.equal(call.peer.signal.aborted, false);
   }
   assert.equal(f.calls.length, endpoints.length);
+  // The explicit admission above plus the route's own admission each verify once.
+  assert.equal(f.authenticationCalls.length, endpoints.length * 2, 'each admission verifies the credential once');
 });
 
 test('an existing HTTP carrier requires no webServer injection or dedicated route registration', runtimeOptions, async (t) => {
@@ -190,13 +198,14 @@ test('browser and API requests preserve their distinct native authenticated Peer
   }
   assert.equal((await f.dispatch(requestFor('list').request)).status, 200);
   assert.equal(f.calls.at(-1).peer, f.connection.browserPeer);
-  const socket = f.connection.admitConnection(requestFor('list', { headers: { authorization: api.token } }).request);
-  assert.ok(!('rejection' in socket));
-  await socket.release();
+  // The credential outlives its Peer: disposing the owning scope retires the
+  // credential's Peer, and a later presentation is refused before host work.
+  await api.scope.dispose();
   assert.equal(api.peer.signal.aborted, true);
   const callsBeforeExpiredPeer = f.calls.length;
   assert.equal((await f.dispatch(requestFor('list', { headers: { authorization: api.token } }).request)).status, 401);
   assert.equal(f.calls.length, callsBeforeExpiredPeer);
+  assert.equal(f.connection.browserPeer.signal.aborted, false);
 });
 
 test('native admission rejects unauthenticated requests and cross-origin authorities before host work', runtimeOptions, async (t) => {

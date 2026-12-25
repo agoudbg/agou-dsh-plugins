@@ -6,7 +6,8 @@ import { WorktreeHost } from './host.js';
 import { registerTransport } from './transport.js';
 
 export const name = 'worktrees';
-export const inject = ['storageDomain', 'workspaceRegistry', 'sessionController', 'agents', 'workingDirectory', 'connection', 'settings', 'systemPrompt', 'tools'];
+// connection.admit() reads the authentication sub-service through the caller's context.
+export const inject = ['storageDomain', 'workspaceRegistry', 'sessionController', 'sessionQuery', 'agents', 'workingDirectory', 'connection', 'connection.authentication', 'settings', 'systemPrompt', 'tools'];
 export const Config = Schema.object({
   directory: Schema.string().description('Absolute directory for newly created managed worktrees.').volatile(),
   maxRetained: Schema.number().min(1).max(Number.MAX_SAFE_INTEGER).step(1).default(15).description('Eligible worktrees retained after protected checkouts are excluded.').volatile(),

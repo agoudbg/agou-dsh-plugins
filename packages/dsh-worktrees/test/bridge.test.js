@@ -44,6 +44,7 @@ async function fixture(t) {
   const agent = { id: 'session', session };
   const warnings = [];
   const calls = [];
+  const reads = [];
   let cwd = source;
   let state = createInitialState();
   let rejectAdmission = false;
@@ -54,9 +55,11 @@ async function fixture(t) {
     agents: { get: id => id === agent.id ? agent : undefined },
     workspaceRegistry: { get: id => id === workspace.id ? workspace : undefined, list: () => [workspace], pinnedSessionIds: [], archiveSession: async id => calls.push(['archive', id]) },
     sessionController: {
-      resolveAgent: async id => id === session.id ? { agent } : { error: new Error('Session missing') },
-      inspect: async () => ({ meta: session.header, events: [...events] }),
+      resolveAgent: async id => { calls.push(['resolve', id]); return id === session.id ? { agent } : { error: new Error('Session missing') }; },
       list: async () => { calls.push(['session-list']); return { items: [] }; },
+    },
+    sessionQuery: {
+      readSession: async id => { reads.push(id); return { session: session.header, inheritedEventCount: 0, events: [...events] }; },
     },
     workingDirectory: { get: () => cwd, set: async (_agent, directory) => { cwd = await fs.realpath(directory); calls.push(['cwd', cwd]); return cwd; } },
     waterfall: async (_name, _request, next) => next(),
@@ -82,7 +85,7 @@ async function fixture(t) {
     events.push(value);
     return value;
   };
-  return { host, ctx, rpc, owner, peer, workspace, source, pool, agent, session, events, event, warnings, calls, git, getState: () => state, getCwd: () => cwd, rejectNextAdmission: () => { rejectAdmission = true; } };
+  return { host, ctx, rpc, owner, peer, workspace, source, pool, agent, session, events, event, warnings, calls, reads, git, getState: () => state, getCwd: () => cwd, rejectNextAdmission: () => { rejectAdmission = true; } };
 }
 
 const newRequest = operationId => ({ sessionId: 'session', operationId, choice: { mode: 'new', baseRef: 'refs/heads/main' } });
@@ -145,6 +148,40 @@ test('post-admission metadata failure reconciles before a later choice can chang
   assert.equal(next.ok, true);
   assert.equal(next.value.actualDirectory, first.value.actualDirectory);
   assert.ok(f.warnings.some(value => value.includes('metadata disk failure')));
+});
+
+test('startup recovers admissions logged after preparation by reading the cold Session log', async t => {
+  const f = await fixture(t);
+  // A previous process prepared the checkout and released its reservation;
+  // the human message was admitted while no plugin observed the Session.
+  const first = await f.rpc('prepare', newRequest('before-restart'));
+  assert.equal(first.ok, true);
+  await f.rpc('settle', { sessionId: 'session', operationId: 'before-restart' });
+  f.event('admitted-while-away');
+  assert.equal(f.getState().bindings.session.acceptedAt, null);
+  const resolvesBefore = f.calls.filter(call => call[0] === 'resolve').length;
+  await f.host.start();
+  assert.deepEqual(f.reads, ['session'], 'recovery reads the persisted log once');
+  assert.equal(f.calls.filter(call => call[0] === 'resolve').length, resolvesBefore, 'a cold read must not resume the Agent');
+  const accepted = f.getState().accepted[JSON.stringify(['session', 'admitted-while-away'])];
+  assert.equal(accepted.sessionId, 'session');
+  assert.equal(f.getState().bindings.session.acceptedAt, accepted.acceptedAt);
+  assert.equal(f.getState().preferences.workspace.mode, 'new');
+  assert.equal(f.getState().worktrees[first.value.worktreeId].lastUsedAt, accepted.acceptedAt);
+  // A settled admission needs no second read on the next start.
+  await f.host.start();
+  assert.deepEqual(f.reads, ['session']);
+});
+
+test('startup reports a cold read failure and still refreshes managed checkouts', async t => {
+  const f = await fixture(t);
+  const first = await f.rpc('prepare', newRequest('unreadable'));
+  await f.rpc('settle', { sessionId: 'session', operationId: 'unreadable' });
+  f.ctx.sessionQuery.readSession = async () => { throw new Error('Session log unreadable'); };
+  await f.host.start();
+  assert.ok(f.warnings.some(value => value.includes('Session log unreadable')));
+  assert.equal(f.getState().bindings.session.acceptedAt, null);
+  assert.equal(f.getState().worktrees[first.value.worktreeId].status, 'ready');
 });
 
 test('RPC enforces owner identity, exact inputs and revisioned absolute configuration', async t => {
