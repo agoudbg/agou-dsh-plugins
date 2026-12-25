@@ -509,8 +509,10 @@ ${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [cl
       let active = true;
       // Cordis traces service method reads. Capture the raw descriptor method and
       // define an instance property so callers keep their traced `this` context.
-      async function sendSession(session, text, attachmentIds, mode, signal) {
-        if (!active) return original.call(this, session, text, attachmentIds, mode, signal);
+      // DSH 0.3 adds a sixth `accept` callback that the composer settles with
+      // once the Host accepts the prompt; it must reach the native method.
+      async function sendSession(session, text, attachmentIds, mode, signal, accept) {
+        if (!active) return original.call(this, session, text, attachmentIds, mode, signal, accept);
         const operationId = globalThis.crypto.randomUUID();
         try {
           try {
@@ -521,7 +523,7 @@ ${FLAT_ROW}:not(:hover):not([class*="_menuOpen"]) > [class*="_rowActions"] > [cl
             // No text: native input restores the draft and attachments without a notice.
             return { kind: 'error' };
           }
-          const result = await original.call(this, session, text, attachmentIds, mode, signal);
+          const result = await original.call(this, session, text, attachmentIds, mode, signal, accept);
           if (active && result.kind === 'success') controller.accepted(session.sessionId);
           return result;
         } finally { await controller.settle(session.sessionId, operationId); }

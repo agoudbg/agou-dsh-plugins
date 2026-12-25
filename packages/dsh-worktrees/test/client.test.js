@@ -331,11 +331,13 @@ test('prepares before native send and preserves the receiver and every argument'
   const attachments = Object.freeze(['draft-image', 'draft-file']);
   const text = '  Preserve spaces\n/path $literal  ';
   const signal = new AbortController().signal;
+  // DSH 0.3 hands the composer an acceptance callback as the sixth argument.
+  const accept = () => {};
   const receiver = { scope: 'caller-session-context' };
   const choice = { mode: 'new', baseRef: 'refs/remotes/origin/main' };
   fixture.controller.choose(session.sessionId, choice);
   assert.notEqual(fixture.conversation.sendSession, fixture.conversation.sendSession);
-  const pending = fixture.conversation.sendSession.call(receiver, session, text, attachments, 'steer', signal);
+  const pending = fixture.conversation.sendSession.call(receiver, session, text, attachments, 'steer', signal, accept);
   await eventually(() => fixture.calls('prepare').length === 1, 'prepare should start');
   assert.equal(fixture.nativeCalls.length, 0);
   assert.equal(fixture.calls('settle').length, 0);
@@ -344,8 +346,8 @@ test('prepares before native send and preserves the receiver and every argument'
   await eventually(() => fixture.nativeCalls.length === 1, 'native send should follow preparation');
   const call = fixture.nativeCalls[0];
   assert.equal(call.receiver, receiver);
-  assert.equal(call.args.length, 5);
-  [session, text, attachments, 'steer', signal].forEach((argument, index) => assert.equal(call.args[index], argument));
+  assert.equal(call.args.length, 6);
+  [session, text, attachments, 'steer', signal, accept].forEach((argument, index) => assert.equal(call.args[index], argument));
   assert.equal(fixture.calls('settle').length, 0);
   admission.resolve(success);
   assert.equal(await pending, success);
