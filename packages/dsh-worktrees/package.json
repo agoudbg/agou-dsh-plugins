@@ -1,6 +1,6 @@
 {
   "name": "@agou/dsh-worktrees",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Creates detached worktrees from chat, remembers workspace choices, and manages recoverable background cleanup.",
   "type": "module",
   "license": "MIT",
