@@ -8,7 +8,7 @@
 
 ## 安装
 
-需要 DSH 0.2.1-rc.5 或更高版本，并使用网页界面。
+需要 DSH 0.3.0-rc.4 或更高版本，并使用网页界面。
 
 ```sh
 dsh plugin --profile <profile> add dsh-worktrees

@@ -14,7 +14,7 @@ Open **Settings → Worktrees** to choose where new worktrees are created (defau
 
 ## Install
 
-Requires DSH 0.2.1-rc.5 or later with the Web UI.
+Requires DSH 0.3.0-rc.4 or later with the Web UI.
 
 ```sh
 dsh plugin --profile <profile> add dsh-worktrees
