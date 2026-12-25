@@ -13,7 +13,8 @@ import { registerHostEvents, registerInfoTool, registerManagementTool } from '..
 const execute = promisify(execFile);
 
 async function fixture(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-worktree-bridge-'));
+  // macOS aliases its temporary directory through a symlink; compare real paths.
+  const root = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'dsh-worktree-bridge-'));
   const marker = randomUUID();
   await fs.writeFile(path.join(root, '.fixture-owned'), marker);
   const source = path.join(root, 'source');
@@ -21,7 +22,7 @@ async function fixture(t) {
   let host;
   t.after(async () => {
     await host?.dispose();
-    assert.equal(path.dirname(root), os.tmpdir());
+    assert.equal(path.dirname(root), await fs.realpath(os.tmpdir()));
     assert.ok(path.basename(root).startsWith('dsh-worktree-bridge-'));
     assert.equal(await fs.readFile(path.join(root, '.fixture-owned'), 'utf8'), marker);
     await fs.rm(root, { recursive: true, force: true });
